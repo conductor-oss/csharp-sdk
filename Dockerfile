@@ -66,6 +66,9 @@ RUN dotnet pack ../Conductor.AI.SemanticKernel/Conductor.AI.SemanticKernel.cspro
 FROM pack_release AS publish_release
 ARG NUGET_SRC
 ARG NUGET_API_KEY
+# --skip-duplicate: a rerun after a partial publish skips versions already on
+# NuGet (409) instead of stopping. The glob pushes in no fixed order.
 RUN dotnet nuget push "/build/*.symbols.nupkg" \
     --source "${NUGET_SRC}" \
-    --api-key "${NUGET_API_KEY}"
+    --api-key "${NUGET_API_KEY}" \
+    --skip-duplicate
