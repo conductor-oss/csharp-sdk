@@ -74,11 +74,12 @@ jobs:
         with:
           dotnet-version: 8.0.x
 
-      # Java only runs the server jar
+      # Java only runs the server jar. From 3.34.0-rc3 the server is built for
+      # Java 25 (class file version 69) and fails at startup on 21.
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "21"
+          java-version: "25"
 
       # Python only for mcp-testkit and the TRX guard (no cache: pip — it
       # hard-fails without a requirements/pyproject file)
